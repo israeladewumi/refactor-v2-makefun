@@ -14,6 +14,9 @@ def validate(entry):
 def main():
     validate(ENTRY)
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
+    parent = os.path.dirname(out)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(out, "w", encoding="ascii") as f:
         f.write(ENTRY)
 
